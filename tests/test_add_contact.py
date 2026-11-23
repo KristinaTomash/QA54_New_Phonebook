@@ -1,3 +1,4 @@
+import logging
 import random
 
 from faker import Faker
@@ -6,7 +7,10 @@ from models.contact import Contact
 from pages.add_contact_page import ContactPage
 
 fake = Faker()
+logger = logging.getLogger(__name__)
+
 def test_add_contact_success(authenticated):
+    logger.info(f"test_add_contact_success")
     contact_page = ContactPage(authenticated)
     random_suffix = random.randint(10000,1000000)
 
@@ -25,9 +29,10 @@ def test_add_contact_success(authenticated):
         # "TelAviv",
         # "QA"
     )
-    contact_page.open_contact_form()
-    contact_page.fill_contact_form(contact)
-    contact_page.submit_contact()
+    # contact_page.open_contact_form()
+    # contact_page.fill_contact_form(contact)
+    # contact_page.submit_contact()
+    contact_page.create_contact_steps(contact)
 
     assert contact_page.contact_card_visible(contact.phone)
 
@@ -54,8 +59,9 @@ def test_add_contact_success_all_req_fields(authenticated):
 
 
 
-    contact_page.open_contact_form()
-    contact_page.fill_contact_form(contact)
-    contact_page.submit_contact()
+    # contact_page.open_contact_form()
+    # contact_page.fill_contact_form(contact)
+    # contact_page.submit_contact()
+    contact_page.create_contact_steps(contact)
 
     assert contact_page.contact_card_visible(contact.phone)
