@@ -1,8 +1,10 @@
 import uuid
+import logging
 
 from models.user import User
 from pages.registration_page import RegistrationPage
 
+logger = logging.getLogger(__name__)
 
 def test_registration_success(driver):
     registration_page = RegistrationPage(driver)
@@ -12,6 +14,7 @@ def test_registration_success(driver):
         f"kristina_test{random_suffix}@gmail.com",
         "Aa1234567!"
     )
+    logger.info("Testing successful registration")
     registration_page.open_registration_page()
     registration_page.fill_email_field(user.username)
     registration_page.fill_password_field(user.password)
