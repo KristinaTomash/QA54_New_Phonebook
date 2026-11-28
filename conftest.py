@@ -1,4 +1,4 @@
-from itertools import count
+
 
 import pytest
 import logging
@@ -19,7 +19,7 @@ def driver():
     logger.info("Start browser")
     driver = webdriver.Chrome()
     driver.maximize_window()
-    driver.implicitly_wait(10)
+    driver.implicitly_wait(3)
     driver.get("https://telranedu.pages.dev")
 
     yield driver

@@ -5,6 +5,10 @@ import pytest
 from faker import Faker
 
 from data.contact_dataset import INVALID_CONTACT_FIELDS
+from data.contact_dataset import INVALID_NAME_FIELDS
+from data.contact_dataset import INVALID_LAST_NAME_FIELDS
+from data.contact_dataset import INVALID_ADDRESS_FIELDS
+from data.contact_dataset import DESCRIPTION_TEST_DATA
 from models.contact import Contact
 from pages.add_contact_page import ContactPage
 
@@ -15,11 +19,8 @@ logger = logging.getLogger(__name__)
     "phone",
     [
         fake.numerify("05#########"),
-        # ""
     ]
 )
-
-
 def test_add_contact_success(authenticated, phone):
     logger.info(f"test_add_contact_success")
     contact_page = ContactPage(authenticated)
@@ -49,6 +50,12 @@ def test_add_contact_success(authenticated, phone):
     assert contact_page.contact_card_visible(contact.phone)
 
 
+@pytest.mark.parametrize(
+    "phone",
+    [
+        fake.numerify("05#########"),
+    ]
+)
 def test_add_contact_success_all_req_fields(authenticated, phone):
     contact_page = ContactPage(authenticated)
     random_suffix = random.randint(10000,1000000)
@@ -79,19 +86,166 @@ def test_add_contact_success_all_req_fields(authenticated, phone):
     assert contact_page.contact_card_visible(contact.phone)
 
 
-@pytest.mark.parametrize(INVALID_CONTACT_FIELDS)
-def test_add_contact_empty_phone_negative(authenticated, phone):
+# @pytest.mark.parametrize(INVALID_CONTACT_FIELDS)
+# def test_add_contact_empty_phone_negative(authenticated, phone):
+#     contact_page = ContactPage(authenticated)
+#     contact = Contact(
+#         fake.first_name(),
+#         fake.last_name(),
+#         # "",
+#         phone,
+#         fake.email(),
+#         fake.street_address(),
+#         fake.sentence(nb_words=2)
+#     )
+#     contact_page.create_contact_steps(contact)
+#     # assert contact_page.is_alert_visible()
+#     assert "Phone number must contain only digits" in contact_page.get_alert_text()
+#     contact_page.accept_alert()
+
+
+@pytest.mark.parametrize(
+    "field, value, expected_alert",
+    INVALID_CONTACT_FIELDS
+)
+def test_add_contact_invalid_fields_negative(
+        authenticated, field, value, expected_alert
+):
+    logger.info("test_add_contact_invalid_fields_negative")
     contact_page = ContactPage(authenticated)
-    contact = Contact(
-        fake.first_name(),
-        fake.last_name(),
-        # "",
-        phone,
-        fake.email(),
-        fake.street_address(),
-        fake.sentence(nb_words=2)
-    )
+
+    random_suffix = random.randint(10000, 1000000)
+
+    contact_data = {
+        "name": fake.first_name(),
+        "last_name": fake.last_name(),
+        "phone": fake.numerify("05#########"),
+        "email": f"test_{random_suffix}@gm.com",
+        "address": fake.street_address(),
+        "description": fake.sentence(nb_words=2)
+    }
+
+    contact_data[field] = value
+
+    contact = Contact(**contact_data)
+
     contact_page.create_contact_steps(contact)
-    # assert contact_page.is_alert_visible()
-    assert "Phone number must contain only digits" in contact_page.get_alert_text()
+
+    assert expected_alert in contact_page.get_alert_text()
     contact_page.accept_alert()
+
+
+@pytest.mark.parametrize(
+    "name, expected_card_visible",
+    INVALID_NAME_FIELDS
+)
+def test_add_contact_name_validation(
+        authenticated, name, expected_card_visible
+):
+    logger.info("test_add_contact_name_validation")
+
+    contact_page = ContactPage(authenticated)
+
+    random_suffix = random.randint(10000, 1000000)
+
+    contact_data = {
+        "name": name,
+        "last_name": fake.last_name(),
+        "phone": fake.numerify("05#########"),
+        "email": f"test_{random_suffix}@gm.com",
+        "address": fake.street_address(),
+        "description": fake.sentence(nb_words=2)
+    }
+
+    contact = Contact(**contact_data)
+
+    contact_page.create_contact_steps(contact)
+
+    assert contact_page.contact_card_visible(contact.phone) is expected_card_visible
+
+
+@pytest.mark.parametrize(
+    "last_name, expected_card_visible",
+    INVALID_LAST_NAME_FIELDS
+)
+def test_add_contact_last_name_validation(
+        authenticated, last_name, expected_card_visible
+):
+    logger.info("test_add_contact_last_name_validation")
+
+    contact_page = ContactPage(authenticated)
+
+    random_suffix = random.randint(10000, 1000000)
+
+    contact_data = {
+        "name": fake.first_name(),
+        "last_name": last_name,
+        "phone": fake.numerify("05#########"),
+        "email": f"test_{random_suffix}@gm.com",
+        "address": fake.street_address(),
+        "description": fake.sentence(nb_words=2)
+    }
+
+    contact = Contact(**contact_data)
+
+    contact_page.create_contact_steps(contact)
+
+    assert contact_page.contact_card_visible(contact.phone) is expected_card_visible
+
+
+@pytest.mark.parametrize(
+    "address, expected_card_visible",
+    INVALID_ADDRESS_FIELDS
+)
+def test_add_contact_address_validation(
+        authenticated, address, expected_card_visible
+):
+    logger.info("test_add_contact_address_validation")
+
+    contact_page = ContactPage(authenticated)
+
+    random_suffix = random.randint(10000, 1000000)
+
+    contact_data = {
+        "name": fake.first_name(),
+        "last_name": fake.last_name(),
+        "phone": fake.numerify("05#########"),
+        "email": f"test_{random_suffix}@gm.com",
+        "address": address,
+        "description": fake.sentence(nb_words=2)
+    }
+
+    contact = Contact(**contact_data)
+
+    contact_page.create_contact_steps(contact)
+
+    assert contact_page.contact_card_visible(contact.phone) is expected_card_visible
+
+
+@pytest.mark.parametrize(
+    "description, expected_card_visible",
+    DESCRIPTION_TEST_DATA
+)
+def test_add_contact_description_validation(
+        authenticated, description, expected_card_visible
+):
+    logger.info("test_add_contact_description_validation")
+
+    contact_page = ContactPage(authenticated)
+
+    random_suffix = random.randint(10000, 1000000)
+
+    contact_data = {
+        "name": fake.first_name(),
+        "last_name": fake.last_name(),
+        "phone": fake.numerify("05#########"),
+        "email": f"test_{random_suffix}@gm.com",
+        "address": fake.street_address(),
+        "description": description
+    }
+
+    contact = Contact(**contact_data)
+
+    contact_page.create_contact_steps(contact)
+
+    assert contact_page.contact_card_visible(contact.phone) is expected_card_visible

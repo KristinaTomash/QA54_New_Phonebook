@@ -6,6 +6,9 @@ from selenium.webdriver.support.wait import WebDriverWait
 
 
 logger = logging.getLogger(__name__)
+
+ALERT_TIMEOUT = 5
+
 class BasePage:
     def __init__(self, driver):
         self.driver = driver
@@ -23,7 +26,7 @@ class BasePage:
         self.find(locator).send_keys(value)
 
     def get_alert_text(self):
-        alert = WebDriverWait(self.driver, timeout=10).until(
+        alert = WebDriverWait(self.driver, timeout=ALERT_TIMEOUT).until(
             expected_conditions.alert_is_present()
         )
         return alert.text
@@ -33,7 +36,7 @@ class BasePage:
 
     def is_alert_visible(self):
         try:
-            WebDriverWait(self.driver, timeout=10).until(
+            WebDriverWait(self.driver, timeout=ALERT_TIMEOUT).until(
                 expected_conditions.alert_is_present()
             )
             return True

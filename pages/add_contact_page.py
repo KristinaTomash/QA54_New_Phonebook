@@ -1,4 +1,6 @@
 import logging
+
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -66,11 +68,24 @@ class ContactPage(BasePage):
         # self.driver.find_element(*self.SAVE_BUTTON).click()
         self.click(self.SAVE_BUTTON)
 
+    # def contact_card_visible(self, phone):
+    #     locator = (By.XPATH, f"//h3[contains(text(),'{phone}')]")
+    #     element = WebDriverWait(self.driver, 5).until(
+    #         expected_conditions.presence_of_element_located(locator))
+    #     return element.is_displayed()
+
     def contact_card_visible(self, phone):
         locator = (By.XPATH, f"//h3[contains(text(),'{phone}')]")
-        element = WebDriverWait(self.driver, 5).until(
-            expected_conditions.presence_of_element_located(locator))
-        return element.is_displayed()
+        try:
+            element = WebDriverWait(self.driver, 5).until(
+                expected_conditions.presence_of_element_located(locator)
+            )
+            return element.is_displayed()
+        except TimeoutException:
+            return False
+
+    def is_contact_form_visible(self):
+        return self.find(self.NAME_INPUT).is_displayed()
 
     def open_contact_details_card(self, phone):
         card = self.driver.find_element(By.XPATH, f"//h3[contains(text(),'{phone}')]/..").click()

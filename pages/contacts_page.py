@@ -24,9 +24,11 @@ class ContactsPage(BasePage):
     BUTTON_REMOVE = (By.XPATH, "//button[.='Remove']")
 
     def open_contacts_list(self):
+        WebDriverWait(self.driver, 5).until(
+            EC.element_to_be_clickable(self.CONTACTS_LINK))
         self.click(self.CONTACTS_LINK)
-        WebDriverWait(self.driver, 10).until(EC.url_contains("/contacts"))
-        time.sleep(1)
+        WebDriverWait(self.driver, 5).until(EC.url_contains("/contacts"))
+        # time.sleep(1)
 
     # def get_contact_cards(self, phone):
     #     return self.driver.find_elements(By.XPATH, f"//h3[text()='{phone}']")
@@ -35,8 +37,11 @@ class ContactsPage(BasePage):
 
     def contact_cards_visible(self, phone):
         locator = self.get_card_locator(phone)
-        element = WebDriverWait(self.driver, 5).until(EC.presence_of_element_located(locator))
+        element = WebDriverWait(self.driver, 5).until(EC.visibility_of_element_located(locator))
         return element.is_displayed()
+
+    def is_contact_form_visible(self):
+        return self.find(self.EDIT_NAME_INPUT).is_displayed()
 
     def open_contact_details_card(self, phone):
         # card = self.driver.find_element(By.XPATH, f"//h3[contains(text(),'{phone}')]/..").click()
@@ -57,7 +62,9 @@ class ContactsPage(BasePage):
     def submit_edit(self):
         logger.info(f"Submitting edit mode")
         self.click(self.EDIT_SAVE_BUTTON)
-        time.sleep(1)
+        # time.sleep(1)
+        WebDriverWait(self.driver, 5).until(
+            EC.invisibility_of_element_located(self.EDIT_NAME_INPUT))
 
     def contact_name_for_phone(self, phone):
         card = self.find((By.CSS_SELECTOR, ".contact-item-detailed_card__50dTS h2"))
@@ -74,15 +81,39 @@ class ContactsPage(BasePage):
     def remove_current_contact(self):
         logger.info(f"Removing current contact")
         self.click(self.BUTTON_REMOVE)
-        time.sleep(1)
+        # time.sleep(1)
+        WebDriverWait(self.driver, 5).until(
+            EC.invisibility_of_element_located(self.DETAILS_CARD))
 
     def open_first_contact(self):
-        cards = self.driver.find_elements(*self.CONTACTS_CARDS)
-        first_card = cards[0]
+        # cards = self.driver.find_elements(*self.CONTACTS_CARDS)
+        # first_card = cards[0]
+        # ИЗМЕНЕНО: вместо немедленного поиска ждём кликабельности
+        first_card = WebDriverWait(self.driver, 5).until(
+            EC.element_to_be_clickable(self.CONTACTS_CARDS))
+
         first_card.click()
 
+    # def remove_all_contacts(self):
+    #     logger.info(f"Removing all contacts")
+    #     while self.get_contact_cards_number()>0:
+    #         self.open_first_contact()
+    #         self.remove_current_contact()
+
+
     def remove_all_contacts(self):
-        logger.info(f"Removing all contacts")
-        while self.get_contact_cards_number()>0:
+        logger.info("Removing all contacts")
+
+        while self.get_contact_cards_number() > 0:
+            # ДОБАВЛЕНО: запоминаем количество контактов до удаления
+            count_before = self.get_contact_cards_number()
+
             self.open_first_contact()
             self.remove_current_contact()
+
+            # ДОБАВЛЕНО: ждём, пока количество карточек уменьшится на одну
+            WebDriverWait(self.driver, 5).until(
+                lambda driver: len(
+                    driver.find_elements(*self.CONTACTS_CARDS)
+                ) == count_before - 1
+            )

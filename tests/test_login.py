@@ -1,5 +1,5 @@
+import logging
 from pages.login_page import LoginPage
-from tests.test_edit_contact import logging
 
 logger = logging.getLogger(__name__)
 

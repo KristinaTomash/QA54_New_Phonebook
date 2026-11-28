@@ -26,6 +26,7 @@ class RegistrationPage(BasePage):
         # self.driver.find_element(*self.EMAIL_INPUT).send_keys(email)
         self.fill(self.EMAIL_INPUT,email)
 
+
     def fill_password_field(self, password):
         # self.driver.find_element(*self.PASSWORD_INPUT).clear()
         # self.driver.find_element(*self.PASSWORD_INPUT).send_keys(password)
