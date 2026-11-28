@@ -5,7 +5,10 @@ fake = Faker()
 
 PHONE_ALERT_TEXT = " Phone not valid: Phone number must contain only digits! And length min 10, max 15!"
 EMAIL_ALERT_TEXT = "Email not valid: must be a well-formed email address"
-# EMAIL_NANE_TEXT - не появляется Alert
+# NAME_FIELDS - не появляется Alert
+# LAST_NAME_FIELDS - не появляется Alert
+# ADDRESS_FIELDS - не появляется Alert
+# DESCRIPTION_FIELDS - не появляется Alert
 
 INVALID_NAME_FIELDS = [
     pytest.param("", False, id="name_is_empty"),                        #Контакт не создаётся
