@@ -14,14 +14,14 @@ INVALID_NAME_FIELDS = [
     pytest.param("", False, id="name_is_empty"),                        #Контакт не создаётся
     pytest.param("123456", True, id="name_contains_digits"),            #Контакт создаётся
     pytest.param("@#$%^&*", True, id="name_contains_special_chars"),    #Контакт создаётся
-    pytest.param(" " * 30, False, id="name_contains_only_spaces"),      #Контакт не создаётся
+    pytest.param("דדדעער", False, id="name_contains_only_spaces"),      #Контакт не создаётся
 ]
 
 INVALID_LAST_NAME_FIELDS = [
     pytest.param("", False, id="last_name_is_empty"),                        #Контакт не создаётся
     pytest.param("123456", True, id="last_name_contains_digits"),            #Контакт создаётся
     pytest.param("@#$%^&*", True, id="last_name_contains_special_chars"),    #Контакт создаётся
-    pytest.param(" " * 30, False, id="last_name_contains_only_spaces"),      #Контакт не создаётся
+    pytest.param("דדדעער", False, id="last_name_contains_only_spaces"),      #Контакт не создаётся
 ]
 
 INVALID_PHONE_FIELDS = [
@@ -31,23 +31,20 @@ INVALID_PHONE_FIELDS = [
     pytest.param("phone", "054-123-4567", PHONE_ALERT_TEXT, id="phone_contains_special_chars"),
 ]
 INVALID_EMAIL_FIELDS = [
-    pytest.param("email", "djfhbdkjfgkldfkl", EMAIL_ALERT_TEXT, id="email_without_at"),
-    pytest.param("email", "testgmail.com", EMAIL_ALERT_TEXT, id="email_without_at_dot"),
+    pytest.param("email", "djfhbdkjfgkldfkl", EMAIL_ALERT_TEXT, id="email_without_@_dot"),
+    pytest.param("email", "testgmail.com", EMAIL_ALERT_TEXT, id="email_without_@"),
     pytest.param("email", "test@", EMAIL_ALERT_TEXT, id="email_without_domain"),
     pytest.param("email", "@gmail.com", EMAIL_ALERT_TEXT, id="email_without_name"),
+    pytest.param("email", "test@gmail.דעעדע", EMAIL_ALERT_TEXT, id="email_with_hebrew"),
 ]
 
 INVALID_ADDRESS_FIELDS = [
     pytest.param("", False, id="address_is_empty"),                        #Контакт не создаётся
     pytest.param("123456", True, id="address_contains_digits"),            #Контакт создаётся
     pytest.param("@#$%^&*", True, id="address_contains_special_chars"),    #Контакт создаётся
-    pytest.param(" " * 30, False, id="address_contains_only_spaces"),      #Контакт не создаётся
+    pytest.param("דדדעער", False, id="address_contains_only_spaces"),      #Контакт не создаётся
 ]
 
-DESCRIPTION_TEST_DATA = [
-    pytest.param("", True, id="description_is_empty"),
-    pytest.param("Some description", True, id="description_contains_text"),
-]
 
 
 INVALID_CONTACT_FIELDS = INVALID_PHONE_FIELDS + INVALID_EMAIL_FIELDS

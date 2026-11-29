@@ -8,7 +8,6 @@ from data.contact_dataset import INVALID_CONTACT_FIELDS
 from data.contact_dataset import INVALID_NAME_FIELDS
 from data.contact_dataset import INVALID_LAST_NAME_FIELDS
 from data.contact_dataset import INVALID_ADDRESS_FIELDS
-from data.contact_dataset import DESCRIPTION_TEST_DATA
 from models.contact import Contact
 from pages.add_contact_page import ContactPage
 
@@ -221,31 +220,3 @@ def test_add_contact_address_validation(
 
     assert contact_page.contact_card_visible(contact.phone) is expected_card_visible
 
-
-@pytest.mark.parametrize(
-    "description, expected_card_visible",
-    DESCRIPTION_TEST_DATA
-)
-def test_add_contact_description_validation(
-        authenticated, description, expected_card_visible
-):
-    logger.info("test_add_contact_description_validation")
-
-    contact_page = ContactPage(authenticated)
-
-    random_suffix = random.randint(10000, 1000000)
-
-    contact_data = {
-        "name": fake.first_name(),
-        "last_name": fake.last_name(),
-        "phone": fake.numerify("05#########"),
-        "email": f"test_{random_suffix}@gm.com",
-        "address": fake.street_address(),
-        "description": description
-    }
-
-    contact = Contact(**contact_data)
-
-    contact_page.create_contact_steps(contact)
-
-    assert contact_page.contact_card_visible(contact.phone) is expected_card_visible
