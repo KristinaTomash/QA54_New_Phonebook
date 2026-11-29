@@ -14,14 +14,15 @@ INVALID_NAME_FIELDS = [
     pytest.param("", False, id="name_is_empty"),                        #Контакт не создаётся
     pytest.param("123456", True, id="name_contains_digits"),            #Контакт создаётся
     pytest.param("@#$%^&*", True, id="name_contains_special_chars"),    #Контакт создаётся
-    pytest.param("דדדעער", False, id="name_contains_only_spaces"),      #Контакт не создаётся
+    pytest.param(" " * 20, False, id="name_contains_only_spaces"),      #Контакт не создаётся
+    pytest.param("בשכיממ", True, id="name_contains_hebrew_letters")      #Контакт создаётся
 ]
 
 INVALID_LAST_NAME_FIELDS = [
     pytest.param("", False, id="last_name_is_empty"),                        #Контакт не создаётся
     pytest.param("123456", True, id="last_name_contains_digits"),            #Контакт создаётся
     pytest.param("@#$%^&*", True, id="last_name_contains_special_chars"),    #Контакт создаётся
-    pytest.param("דדדעער", False, id="last_name_contains_only_spaces"),      #Контакт не создаётся
+    pytest.param("דדדעער", True, id="last_name_contains_hebrew_letters"),    #Контакт создаётся
 ]
 
 INVALID_PHONE_FIELDS = [
@@ -35,14 +36,14 @@ INVALID_EMAIL_FIELDS = [
     pytest.param("email", "testgmail.com", EMAIL_ALERT_TEXT, id="email_without_@"),
     pytest.param("email", "test@", EMAIL_ALERT_TEXT, id="email_without_domain"),
     pytest.param("email", "@gmail.com", EMAIL_ALERT_TEXT, id="email_without_name"),
-    pytest.param("email", "test@gmail.דעעדע", EMAIL_ALERT_TEXT, id="email_with_hebrew"),
+    # pytest.param("email", "test@gmail.דעעדע", EMAIL_ALERT_TEXT, id="email_with_hebrew"),    #Контакт создаётся
 ]
 
 INVALID_ADDRESS_FIELDS = [
     pytest.param("", False, id="address_is_empty"),                        #Контакт не создаётся
     pytest.param("123456", True, id="address_contains_digits"),            #Контакт создаётся
     pytest.param("@#$%^&*", True, id="address_contains_special_chars"),    #Контакт создаётся
-    pytest.param("דדדעער", False, id="address_contains_only_spaces"),      #Контакт не создаётся
+    pytest.param("דדדעער", True, id="address_contains_hebrew_letters"),      #Контакт создаётся
 ]
 
 

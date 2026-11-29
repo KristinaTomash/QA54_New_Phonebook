@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
     "phone",
     [
         fake.numerify("05#########"),
+        fake.numerify("05#########"),
     ]
 )
 def test_add_contact_success(authenticated, phone):
