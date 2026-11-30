@@ -12,7 +12,8 @@ class LoginPage(BasePage):
     LOGIN_LINK = (By.CSS_SELECTOR, "a[href='/login']")
     EMAIL_INPUT = (By.CSS_SELECTOR, "input[name='email']")
     PASSWORD_INPUT = (By.CSS_SELECTOR, "input[name='password']")
-    BUTTON_LOGIN = (By.CSS_SELECTOR, "button[name='login']")
+    #BUTTON_LOGIN = (By.CSS_SELECTOR, "button[name='login']")
+    BUTTON_LOGIN = (By.CSS_SELECTOR, "button[name='ogin']")
     SIGN_OUT_BUTTON = (By.XPATH, "//*[text()='Sign Out']")
 
     # def __init__(self, driver):
