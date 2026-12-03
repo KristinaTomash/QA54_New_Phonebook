@@ -1,4 +1,7 @@
 import logging
+
+import allure
+
 from pages.login_page import LoginPage
 
 logger = logging.getLogger(__name__)
@@ -8,6 +11,12 @@ VALID_PASSWORD = "Manuel12345$"
 INVALID_EMAIL = "manuelgmail.com"
 INVALID_PASSWORD = "Manuel12345"
 
+
+
+@allure.title("LOGIN TEST")
+@allure.description("User with valid data login SUCCESS")
+@allure.feature("LOGIN")
+@allure.story("LOGIN STORY")
 def test_valid_login_success(driver):
     logger.info("test_valid_login_success")
     login_page = LoginPage(driver)

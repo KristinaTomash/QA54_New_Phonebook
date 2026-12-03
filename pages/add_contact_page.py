@@ -1,5 +1,6 @@
 import logging
 
+import allure
 from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
@@ -21,6 +22,7 @@ class ContactPage(BasePage):
 
     # def __init__(self, driver):
     #     self.driver = driver
+
 
     def open_contact_form(self):
         # self.driver.find_element(*self.ADD_CONTACT_BUTTON).click()

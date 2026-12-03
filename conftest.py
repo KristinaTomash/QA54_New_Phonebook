@@ -3,6 +3,7 @@ from datetime import datetime
 import re
 from pathlib import Path
 
+import allure
 import pytest
 import logging
 from selenium import webdriver
@@ -20,10 +21,26 @@ configure_logger()
 logger = logging.getLogger(__name__)
 SCREENSHOTS_DIR = Path(__file__).parent / "screenshots"
 
+def pytest_addoption(parser):
+    parser.addoption(
+    "--browser",
+    action="store",
+    default="chrome",
+    choices=["chrome", "firefox"],
+    help="browser to run tests on Chrome or Firefox"
+    )
 @pytest.fixture
-def driver():
+def driver(request):
+    browser_name = request.config.getoption("browser").lower()
     logger.info("Start browser")
-    driver = webdriver.Chrome()
+    if browser_name == "chrome":
+        driver = webdriver.Chrome()
+    elif browser_name == "firefox":
+        driver = webdriver.Firefox()
+    else:
+        raise Exception(f"Browser_name:{browser_name}")
+
+
     driver.maximize_window()
     driver.implicitly_wait(3)
     driver.get("https://telranedu.pages.dev")
@@ -59,10 +76,14 @@ def save_screenshot(request, driver):
     filename = f"{safe_test_name}_{timestamp}.png"
     screenshot_path = SCREENSHOTS_DIR / filename
     logger.error("Test failed: %s", request.node.nodeid)
+
     if driver.save_screenshot(str(screenshot_path)):
         logger.info("Screenshot saved: %s", screenshot_path)
-
-
+        allure.attach.file(
+            str(screenshot_path),
+            name="screenshot",
+            attachment_type=allure.attachment_type.PNG
+        )
 
 @pytest.fixture
 def authenticated(driver):
