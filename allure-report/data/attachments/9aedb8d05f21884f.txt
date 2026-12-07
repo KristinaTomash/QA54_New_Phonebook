@@ -1,0 +1,26 @@
+2026-12-03 20:23:54,206-INFO-conftest-Start browser
+2026-12-03 20:23:56,368-INFO-pages.login_page-Opening Login form
+2026-12-03 20:23:59,586-ERROR-utils.selenium_listener-WebDriver exception: Message: no such element: Unable to locate element: {"method":"css selector","selector":"button[name='ogin']"}
+  (Session info: chrome=158.0.8127.89); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+Stacktrace:
+0   chromedriver                        0x00000001043a9744 chromedriver + 3086148
+1   chromedriver                        0x0000000104702f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532
+2   chromedriver                        0x0000000104739760 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 368780
+3   chromedriver                        0x00000001046e837c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+4   chromedriver                        0x000000010476bb34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560
+5   chromedriver                        0x00000001046e837c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+6   chromedriver                        0x0000000104731798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068
+7   chromedriver                        0x00000001043788c8 chromedriver + 2885832
+8   chromedriver                        0x000000010437bb90 chromedriver + 2898832
+9   chromedriver                        0x00000001043620c4 chromedriver + 2793668
+10  chromedriver                        0x000000010437c458 chromedriver + 2901080
+11  chromedriver                        0x0000000104355ca8 chromedriver + 2743464
+12  chromedriver                        0x0000000104397e34 chromedriver + 3014196
+13  chromedriver                        0x0000000104397f94 chromedriver + 3014548
+14  chromedriver                        0x00000001043a93f4 chromedriver + 3085300
+15  libsystem_pthread.dylib             0x000000018e610c54 _pthread_start + 132
+16  libsystem_pthread.dylib             0x000000018e60bc18 thread_start + 4
+, driver=<selenium.webdriver.chrome.webdriver.WebDriver (session="eaeb2b24736be4663609ab440869429f")>
+2026-12-03 20:23:59,609-ERROR-conftest-Test failed: tests/test_login.py::test_login_unregistered_user
+2026-12-03 20:23:59,716-INFO-conftest-Screenshot saved: /Users/kristinatomas/PycharmProjects/QA_54_PhonebookPython_new/screenshots/test_login_unregistered_user_2026-12-03_20-23-59.png
+2026-12-03 20:23:59,717-INFO-conftest-End browser
